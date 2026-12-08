@@ -1,0 +1,44 @@
+{
+  "assets": [
+    {
+      "hostname": "CORP-DC-01",
+      "ip": "10.20.1.10",
+      "os": "Windows Server 2022",
+      "criticality": "Tier-0 (Identity)",
+      "owner": "IAM Engineering",
+      "compliance_scope": ["HIPAA", "SOC2", "GxP"]
+    },
+    {
+      "hostname": "CLINICAL-DB-01",
+      "ip": "10.20.10.25",
+      "os": "Windows Server 2019",
+      "criticality": "Tier-1 (Clinical/GxP)",
+      "owner": "Clinical Data Systems",
+      "compliance_scope": ["HIPAA", "21 CFR Part 11", "GxP"]
+    },
+    {
+      "hostname": "EDC-APP-02",
+      "ip": "10.20.10.30",
+      "os": "Ubuntu 22.04 LTS",
+      "criticality": "Tier-1 (Clinical/GxP)",
+      "owner": "EDC Platform Team",
+      "compliance_scope": ["HIPAA", "21 CFR Part 11", "GxP"]
+    },
+    {
+      "hostname": "FILE-SRV-01",
+      "ip": "10.20.20.15",
+      "os": "Windows Server 2019",
+      "criticality": "Tier-2 (Enterprise)",
+      "owner": "IT Infrastructure",
+      "compliance_scope": ["HIPAA", "SOC2"]
+    },
+    {
+      "hostname": "BIOSTAT-WS-14",
+      "ip": "10.20.50.114",
+      "os": "Windows 11 Enterprise",
+      "criticality": "Tier-3 (Workstation)",
+      "owner": "Biostatistics",
+      "compliance_scope": ["HIPAA"]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block heading %}IAM Least-Privilege &amp; Active Directory Hygiene{% endblock %}
+{% block content %}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <strong>Detected Identity &amp; Separation-of-Duties Violations ({{ findings|length }})</strong>
+    <div style="display:flex;gap:8px;">
+      <a class="btn btn-secondary" href="{{ url_for('iam_view') }}">All</a>
+      <a class="btn btn-secondary" href="{{ url_for('iam_view', severity='Critical') }}">Critical</a>
+      <a class="btn btn-secondary" href="{{ url_for('iam_view', severity='High') }}">High</a>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Rule</th>
+        <th>Severity</th>
+        <th>Account</th>
+        <th>Host</th>
+        <th>Privileged Groups</th>
+        <th>Evidence</th>
+        <th>PowerShell Remediation</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in findings %}
+      <tr>
+        <td><code>{{ f.rule_id }}</code><br />{{ f.rule_name }}</td>
+        <td><span class="badge badge-{{ f.severity|lower }}">{{ f.severity }}</span></td>
+        <td><strong>{{ f.sam_account_name }}</strong><br /><span style="color:var(--muted);font-size:0.8rem;">{{ f.account_type }}</span></td>
+        <td>{{ f.primary_host }}</td>
+        <td>{{ f.privileged_groups }}</td>
+        <td>{{ f.evidence }}<br /><span style="color:var(--muted);font-size:0.78rem;">{{ f.compliance_mapping }}</span></td>
+        <td><code>{{ f.powershell_command }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

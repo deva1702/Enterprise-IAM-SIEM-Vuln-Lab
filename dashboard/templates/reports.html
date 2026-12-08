@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block heading %}Generated Reports &amp; Splunk HEC Exports{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;font-size:1.05rem;">Downloadable Artifacts (<code>reports/</code>)</h2>
+  {% if not files %}
+    <p style="color:var(--muted);">No report files found yet. Run the pipeline to generate CSV, Markdown, and NDJSON exports.</p>
+  {% else %}
+    <table>
+      <thead>
+        <tr>
+          <th>Filename</th>
+          <th>Size (KB)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in files %}
+        <tr>
+          <td><code>{{ f.name }}</code></td>
+          <td>{{ f.size_kb }} KB</td>
+          <td><a class="btn btn-secondary" href="{{ url_for('download_report', filename=f.name) }}">Download</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+{% endblock %}

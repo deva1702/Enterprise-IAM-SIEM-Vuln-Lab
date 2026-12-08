@@ -1,0 +1,37 @@
+<dashboard version="1.1" theme="dark">
+  <label>AEGIS - Enterprise IAM, Vulnerability &amp; SIEM Overview</label>
+  <row>
+    <panel>
+      <title>Critical &amp; High IAM Least-Privilege Violations</title>
+      <table>
+        <search>
+          <query>index=iam_audit severity IN ("Critical","High") | stats count by rule_id, rule_name, sam_account_name, severity | sort -count</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+      </table>
+    </panel>
+    <panel>
+      <title>Overdue CISA KEV &amp; Critical Vulnerabilities</title>
+      <table>
+        <search>
+          <query>index=vuln_mgmt (is_kev=true OR effective_severity="Critical") | table hostname, asset_criticality, cve_id, effective_severity, sla_status, days_overdue, priority_score | sort -priority_score</query>
+          <earliest>-7d@d</earliest>
+          <latest>now</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>High-Risk Windows Identity &amp; Auth Telemetry (4624/4625/4728/4769)</title>
+      <table>
+        <search>
+          <query>index=wineventlog event_id IN (4624,4625,4728,4732,4756,4769) | table _time, event_id, host, source_ip, account, target_account, target_group, message | sort -_time</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+</dashboard>

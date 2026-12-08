@@ -1,0 +1,45 @@
+{
+  "catalog_version": "2026.12.01",
+  "vulnerabilities": [
+    {
+      "cve_id": "CVE-2024-38077",
+      "vendor_project": "Microsoft",
+      "product": "Windows Remote Desktop Licensing Service",
+      "vulnerability_name": "Windows Remote Desktop Licensing Service Remote Code Execution Vulnerability",
+      "date_added": "2024-07-09",
+      "known_ransomware_campaign_use": "Known"
+    },
+    {
+      "cve_id": "CVE-2024-21412",
+      "vendor_project": "Microsoft",
+      "product": "Windows",
+      "vulnerability_name": "Internet Shortcut Files Security Feature Bypass Vulnerability",
+      "date_added": "2024-02-13",
+      "known_ransomware_campaign_use": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2024-6387",
+      "vendor_project": "OpenBSD",
+      "product": "OpenSSH",
+      "vulnerability_name": "OpenSSH regreSSHion Signal Handler Race Condition RCE",
+      "date_added": "2024-07-02",
+      "known_ransomware_campaign_use": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2023-23397",
+      "vendor_project": "Microsoft",
+      "product": "Outlook",
+      "vulnerability_name": "Microsoft Outlook Elevation of Privilege Vulnerability",
+      "date_added": "2023-03-14",
+      "known_ransomware_campaign_use": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2021-42287",
+      "vendor_project": "Microsoft",
+      "product": "Active Directory",
+      "vulnerability_name": "Active Directory Domain Services Elevation of Privilege (NoPac)",
+      "date_added": "2021-12-17",
+      "known_ransomware_campaign_use": "Known"
+    }
+  ]
+}

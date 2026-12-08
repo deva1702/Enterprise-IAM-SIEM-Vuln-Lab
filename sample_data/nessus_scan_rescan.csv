@@ -1,0 +1,5 @@
+Plugin ID,CVE,CVSS v3.0 Base Score,Risk,Host,Protocol,Port,Name,Synopsis,Solution,Detected Date
+100002,CVE-2024-6387,8.1,High,EDC-APP-02,tcp,22,OpenSSH regreSSHion Signal Handler Race Condition RCE,Unauthenticated RCE in OpenSSH,Upgrade openssh-server to 9.8p1 or patched Ubuntu USN-6859-1 package.,2026-12-06
+100003,NOCVE-SMB-SIGNING,5.3,Medium,FILE-SRV-01,tcp,445,SMB Signing Not Required,SMB signing not enforced,Enforce Microsoft network server: Digitally sign communications (always) via GPO.,2026-12-06
+100005,CVE-2024-21412,7.4,High,CLINICAL-DB-01,tcp,1433,SQL Server Unencrypted TLS 1.0/1.1 Protocol Supported,Deprecated TLS & SmartScreen bypass,Disable TLS 1.0/1.1 in Schannel registry and enforce TLS 1.2+ for Clinical SQL Server.,2026-12-06
+100007,CVE-2024-38077,9.8,Critical,CLINICAL-DB-01,tcp,3389,Microsoft Windows Remote Desktop Licensing Service RCE (MadLicense),RDL service exposed on clinical DB host,Apply KB5040437 and disable unnecessary RDL role.,2026-12-06

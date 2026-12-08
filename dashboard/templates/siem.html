@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block heading %}Splunk SIEM Telemetry &amp; Saved SPL Detections{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;font-size:1.05rem;">Production SPL Saved Searches (<code>splunk/savedsearches.conf</code>)</h2>
+  {% for q in spl_queries %}
+    <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>{{ q.name }}</strong>
+        <button class="btn btn-secondary" type="button" data-copy-target="spl-{{ loop.index }}">Copy SPL</button>
+      </div>
+      <div style="color:var(--muted);font-size:0.84rem;margin:4px 0;">{{ q.description }}</div>
+      <pre id="spl-{{ loop.index }}">{{ q.search }}</pre>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:1.05rem;">Normalized Windows Security &amp; Auth Events ({{ events|length }})</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Timestamp (UTC)</th>
+        <th>Event ID</th>
+        <th>Severity</th>
+        <th>Host</th>
+        <th>Source IP</th>
+        <th>Account</th>
+        <th>Detail</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ev in events %}
+      <tr>
+        <td>{{ ev.timestamp }}</td>
+        <td><code>{{ ev.event_id }}</code></td>
+        <td><span class="badge badge-{{ ev.severity|lower }}">{{ ev.severity }}</span></td>
+        <td>{{ ev.host }}</td>
+        <td>{{ ev.source_ip }}</td>
+        <td>{{ ev.account }}</td>
+        <td>{{ ev.detail }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

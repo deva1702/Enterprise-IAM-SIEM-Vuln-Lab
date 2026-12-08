@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block heading %}Enterprise Security Posture &amp; Toxic Combinations{% endblock %}
+{% block content %}
+<div class="grid-kpi">
+  <div class="card">
+    <div class="kpi-label">Toxic Combinations</div>
+    <div class="kpi-val" style="color:var(--crit);">{{ metrics.toxic_total }}</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">IAM Violations (High/Crit)</div>
+    <div class="kpi-val">{{ metrics.iam_total }} <span style="font-size:0.95rem;color:var(--high);">({{ metrics.iam_high_crit }})</span></div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">Open Vulnerabilities</div>
+    <div class="kpi-val">{{ metrics.vuln_open }}</div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">SLA Overdue / CISA KEV</div>
+    <div class="kpi-val" style="color:var(--high);">{{ metrics.vuln_overdue }} <span style="font-size:0.95rem;color:var(--accent);">/ {{ metrics.kev_open }} KEV</span></div>
+  </div>
+  <div class="card">
+    <div class="kpi-label">SIEM Auth Events</div>
+    <div class="kpi-val">{{ metrics.siem_total }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:1.05rem;">Cross-Domain Toxic Combinations (IAM + Vulnerability + SIEM)</h2>
+  {% if not combos %}
+    <p style="color:var(--muted);">No correlated data yet. Click <strong>Run Full Pipeline</strong> to ingest sample or live telemetry.</p>
+  {% else %}
+    <table>
+      <thead>
+        <tr>
+          <th>Asset</th>
+          <th>Criticality</th>
+          <th>Risk Score</th>
+          <th>IAM Risk</th>
+          <th>Open Vulnerabilities</th>
+          <th>SIEM Telemetry</th>
+          <th>Recommended Playbook</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in combos %}
+        <tr>
+          <td><strong>{{ c.hostname }}</strong></td>
+          <td>{{ c.asset_criticality }}</td>
+          <td><span class="badge {% if c.combined_risk_score >= 70 %}badge-critical{% else %}badge-high{% endif %}">{{ c.combined_risk_score }}/100</span></td>
+          <td>{{ c.iam_summary }}</td>
+          <td>{{ c.vuln_summary }}</td>
+          <td>{{ c.siem_summary }}</td>
+          <td>{{ c.recommended_playbook }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+{% endblock %}

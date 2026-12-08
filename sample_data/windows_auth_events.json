@@ -1,0 +1,57 @@
+{
+  "events": [
+    {
+      "timestamp": "2026-12-07T03:12:10Z",
+      "event_id": 4769,
+      "host": "CORP-DC-01",
+      "source_ip": "10.20.50.114",
+      "account": "j.miller",
+      "target_spn": "MSSQLSvc/CLINICAL-DB-01.corp.medlab.local:1433",
+      "target_account": "svc_sql_clinical",
+      "ticket_encryption": "0x17",
+      "status": "0x0",
+      "message": "Kerberos TGS ticket requested with RC4-HMAC (0x17) encryption for SQL SPN from workstation."
+    },
+    {
+      "timestamp": "2026-12-07T03:18:45Z",
+      "event_id": 4728,
+      "host": "CORP-DC-01",
+      "source_ip": "10.20.1.10",
+      "actor": "adm_r.chen_legacy",
+      "target_account": "j.miller",
+      "target_group": "Domain Admins",
+      "status": "Success",
+      "message": "A member was added to a security-enabled global group (Domain Admins)."
+    },
+    {
+      "timestamp": "2026-12-07T03:21:02Z",
+      "event_id": 4624,
+      "host": "CLINICAL-DB-01",
+      "source_ip": "10.20.50.114",
+      "account": "adm_r.chen_legacy",
+      "logon_type": 3,
+      "status": "Success",
+      "message": "Dormant legacy admin account authenticated over network to CLINICAL-DB-01."
+    },
+    {
+      "timestamp": "2026-12-07T03:24:19Z",
+      "event_id": 4625,
+      "host": "EDC-APP-02",
+      "source_ip": "10.20.50.114",
+      "account": "t.nguyen_intern",
+      "logon_type": 10,
+      "status": "Failed",
+      "message": "Failed SSH/RDP logon attempt from terminated/stale intern account."
+    },
+    {
+      "timestamp": "2026-12-07T09:10:00Z",
+      "event_id": 4624,
+      "host": "CORP-DC-01",
+      "source_ip": "10.20.1.50",
+      "account": "adm_k.patel",
+      "logon_type": 2,
+      "status": "Success",
+      "message": "Authorized Tier-0 IAM administrator interactive logon."
+    }
+  ]
+}

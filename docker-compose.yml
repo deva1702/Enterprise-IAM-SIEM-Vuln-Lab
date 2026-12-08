@@ -1,0 +1,21 @@
+services:
+  splunk:
+    image: splunk/splunk:9.3
+    container_name: aegis-splunk
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD:?Copy .env.example to .env and set SPLUNK_PASSWORD}
+      SPLUNK_HEC_TOKEN: ${SPLUNK_HEC_TOKEN:?Copy .env.example to .env and set SPLUNK_HEC_TOKEN}
+      SPLUNK_ENABLE_DEPLOY_SERVER: "false"
+    ports:
+      - "127.0.0.1:8000:8000"   # Splunk Web UI
+      - "127.0.0.1:8088:8088"   # Splunk HTTP Event Collector (HEC)
+      - "127.0.0.1:8089:8089"   # Splunk Management REST API
+    volumes:
+      - ./splunk/default:/opt/splunk/etc/apps/aegis_ta/default:ro
+      - ./splunk/savedsearches.conf:/opt/splunk/etc/apps/aegis_ta/default/savedsearches.conf:ro
+      - ./splunk/dashboards:/opt/splunk/etc/apps/aegis_ta/default/data/ui/views:ro
+      - splunk_var:/opt/splunk/var
+
+volumes:
+  splunk_var:

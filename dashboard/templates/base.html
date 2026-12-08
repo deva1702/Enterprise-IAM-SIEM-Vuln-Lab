@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS — Enterprise IAM, Vulnerability &amp; SIEM Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">AEGIS</div>
+    <div class="brand-sub">IAM • Vuln SLA • Splunk SIEM</div>
+    <a class="nav-link {% if active_page == 'overview' %}active{% endif %}" href="{{ url_for('overview') }}">Overview &amp; Risk</a>
+    <a class="nav-link {% if active_page == 'iam' %}active{% endif %}" href="{{ url_for('iam_view') }}">IAM Least-Privilege</a>
+    <a class="nav-link {% if active_page == 'vulnerabilities' %}active{% endif %}" href="{{ url_for('vuln_view') }}">Vulnerability &amp; SLA</a>
+    <a class="nav-link {% if active_page == 'siem' %}active{% endif %}" href="{{ url_for('siem_view') }}">Splunk SIEM &amp; SPL</a>
+    <a class="nav-link {% if active_page == 'reports' %}active{% endif %}" href="{{ url_for('reports_view') }}">Reports &amp; Exports</a>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 style="margin:0;font-size:1.35rem;">{% block heading %}Overview{% endblock %}</h1>
+      </div>
+      <form method="post" action="{{ url_for('trigger_pipeline') }}">
+        <button class="btn" type="submit">Run Full Pipeline</button>
+      </form>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

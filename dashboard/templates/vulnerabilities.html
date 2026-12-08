@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block heading %}Vulnerability Management &amp; SLA Remediation Tracker{% endblock %}
+{% block content %}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <strong>CVE Inventory &amp; SLA Enforcement ({{ vulns|length }})</strong>
+    <div style="display:flex;gap:8px;">
+      <a class="btn btn-secondary" href="{{ url_for('vuln_view') }}">All</a>
+      <a class="btn btn-secondary" href="{{ url_for('vuln_view', sla='Overdue') }}">Overdue</a>
+      <a class="btn btn-secondary" href="{{ url_for('vuln_view', sla='Within SLA') }}">Within SLA</a>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Priority</th>
+        <th>Asset</th>
+        <th>CVE / Finding</th>
+        <th>Severity / KEV</th>
+        <th>SLA Due / Status</th>
+        <th>Analyst Remediation State</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for v in vulns %}
+      <tr>
+        <td><strong>{{ v.priority_score }}</strong></td>
+        <td><strong>{{ v.hostname }}</strong><br /><span style="color:var(--muted);font-size:0.8rem;">{{ v.asset_criticality }}</span></td>
+        <td><code>{{ v.cve_id }}</code> ({{ v.port }})<br />{{ v.title }}</td>
+        <td>
+          <span class="badge badge-{{ v.effective_severity|lower }}">{{ v.effective_severity }} (CVSS {{ v.cvss_score }})</span>
+          {% if v.is_kev %}<span class="badge badge-kev">CISA KEV</span>{% endif %}
+        </td>
+        <td>
+          {{ v.sla_due_date }}<br />
+          <span class="badge {% if v.sla_status == 'Overdue' %}badge-critical{% elif v.sla_status == 'Closed' %}badge-low{% else %}badge-medium{% endif %}">
+            {{ v.sla_status }}{% if v.days_overdue > 0 and v.status != 'Verified Closed' %} ({{ v.days_overdue }}d){% endif %}
+          </span>
+        </td>
+        <td>
+          <form class="inline-form" method="post" action="{{ url_for('update_vuln') }}">
+            <input type="hidden" name="finding_key" value="{{ v.finding_key }}" />
+            <select name="status">
+              {% for st in valid_statuses %}
+                <option value="{{ st }}" {% if v.status == st %}selected{% endif %}>{{ st }}</option>
+              {% endfor %}
+            </select>
+            <input type="text" name="analyst_notes" value="{{ v.analyst_notes }}" placeholder="Ticket / patch note" />
+            <button class="btn" type="submit">Save</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
